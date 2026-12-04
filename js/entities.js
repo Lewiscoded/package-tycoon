@@ -82,14 +82,19 @@ function drawBinSign(bin) {
     g.fillStyle = dark ? "#6b6385" : bin.route.color;
     g.beginPath(); g.arc(46, 50, 22, 0, Math.PI * 2); g.fill(); g.stroke();
     g.textBaseline = "middle";
-    g.fillStyle = "#2b2340";
-    g.font = `600 40px ${GAME_FONT}`;
-    g.textAlign = "left";
-    g.fillText(dark ? "???" : bin.route.name, 78, 52);
+    // count on the right, city name shrinks to fit the space that's left
     g.font = `700 32px ${GAME_FONT}`;
+    const countText = `${n}/${cap}`;
+    const nameSpace = 236 - g.measureText(countText).width - 78 - 10;
     g.textAlign = "right";
     g.fillStyle = n >= cap ? "#e8505b" : "#8a819e";
-    g.fillText(`${n}/${cap}`, 236, 52);
+    g.fillText(countText, 236, 52);
+    const name = dark ? "???" : bin.route.name;
+    let size = 40;
+    do { g.font = `600 ${size}px ${GAME_FONT}`; size -= 2; } while (g.measureText(name).width > nameSpace && size > 18);
+    g.textAlign = "left";
+    g.fillStyle = "#2b2340";
+    g.fillText(name, 78, 52);
     bin.signTex.needsUpdate = true;
   }
   const fill = Math.min(1, n / cap);

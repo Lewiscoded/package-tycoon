@@ -3,6 +3,13 @@
 All notable changes to Package Tycoon. Versions follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`: major = big overhauls or save-breaking changes, minor = new features, patch = bug fixes.
 
+## [1.0.3] - 2026-12-03
+### Fixed
+- Long city names (like MIAMI) no longer overlap the package count on bin signs
+
+### Added
+- `screenshots/` folder with gameplay screenshots and a 1280×720 thumbnail
+
 ## [1.0.2] - 2026-11-17
 ### Fixed
 - Starting a new company now saves right away. Before, "Continue" on the title screen kept pointing at the old company until the new one finished its first day.
